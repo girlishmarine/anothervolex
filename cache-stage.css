@@ -1,0 +1,376 @@
+/**
+ * ALICE 缓存舞台 - 系统残骸 / 人格副本舞台
+ * 氛围: 故障感、赛博、数据残影、闪烁、直播错位
+ * 关键词: cache / fragment / echo / drift / lost / null / observer / residual
+ */
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&display=swap');
+
+:root {
+  --cache-bg: #0a0a0e;
+  --cache-bg-deep: #060608;
+  --cache-surface: #12121a;
+  --cache-border: rgba(100, 200, 255, 0.15);
+  --cache-fault: rgba(100, 220, 255, 0.5);
+  --cache-fault-purple: rgba(160, 100, 255, 0.45);
+  --cache-text: rgba(255, 255, 255, 0.88);
+  --cache-text-dim: rgba(255, 255, 255, 0.5);
+  --cache-offline: rgba(255, 100, 100, 0.9);
+  --cache-active: rgba(100, 255, 180, 0.8);
+  --cache-font-mono: "JetBrains Mono", "Consolas", monospace;
+  --cache-font-sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  width: 100%;
+  overflow-x: hidden;
+  background: var(--cache-bg);
+  color: var(--cache-text);
+  font-family: var(--cache-font-sans);
+  font-size: clamp(14px, 2vw + 12px, 16px);
+}
+
+.cache-stage {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* ========== 顶部状态栏 ========== */
+.cache-status-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: var(--cache-bg-deep);
+  border-bottom: 1px solid var(--cache-border);
+  font-family: var(--cache-font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.cache-status-left, .cache-status-right {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.cache-label {
+  color: var(--cache-text-dim);
+}
+.cache-value {
+  color: var(--cache-text);
+}
+.cache-offline {
+  color: var(--cache-offline);
+  text-shadow: 0 0 8px var(--cache-offline);
+}
+.cache-active {
+  color: var(--cache-active);
+}
+.cache-stability {
+  color: var(--cache-fault);
+  transition: opacity 0.2s;
+}
+.cache-stability-blink {
+  opacity: 0.5;
+}
+.cache-gap {
+  color: var(--cache-text-dim);
+  opacity: 0.6;
+}
+.cache-tag {
+  color: var(--cache-text-dim);
+  font-size: 0.65rem;
+  text-transform: lowercase;
+}
+
+/* ========== 主舞台区域 ========== */
+.cache-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  padding-bottom: 11rem;
+  position: relative;
+}
+
+.cache-stage-frame {
+  position: relative;
+  max-width: 640px;
+  width: 100%;
+  padding: 2rem;
+  background: var(--cache-surface);
+  border: 1px solid var(--cache-border);
+  box-shadow: 0 0 40px rgba(100, 200, 255, 0.06), inset 0 0 60px rgba(0, 0, 0, 0.4);
+}
+.cache-stage-frame::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border: 1px solid transparent;
+  background: linear-gradient(90deg, transparent, var(--cache-fault-purple), transparent, var(--cache-fault), transparent) 0 0 / 200% 100%;
+  animation: cache-glitch-border 8s linear infinite;
+  pointer-events: none;
+  opacity: 0.4;
+}
+@keyframes cache-glitch-border {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.cache-glitch-bg {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(100, 220, 255, 0.02) 2px,
+    rgba(100, 220, 255, 0.02) 4px
+  );
+  pointer-events: none;
+  animation: cache-scan 4s linear infinite;
+}
+@keyframes cache-scan {
+  0% { opacity: 0.3; }
+  50% { opacity: 0.6; }
+  100% { opacity: 0.3; }
+}
+
+.cache-stage-inner {
+  position: relative;
+  z-index: 1;
+}
+
+.cache-stage-title {
+  font-family: var(--cache-font-mono);
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--cache-fault);
+  margin-bottom: 1.25rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.cache-stage-title::before {
+  content: '>';
+  margin-right: 0.5rem;
+  color: var(--cache-text-dim);
+}
+
+.cache-stage-body-wrap {
+  margin-bottom: 1rem;
+}
+
+.cache-stage-body {
+  font-size: 0.95rem;
+  line-height: 1.85;
+  color: var(--cache-text);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.cache-stage-body::selection {
+  background: var(--cache-fault-purple);
+  color: #fff;
+}
+
+.cache-stage-meta {
+  font-family: var(--cache-font-mono);
+  font-size: 0.8rem;
+  color: var(--cache-text-dim);
+  border-left: 3px solid var(--cache-fault-purple);
+  padding-left: 0.75rem;
+  margin-top: 1rem;
+}
+
+/* 局部 glitch 动画（标题偶发） */
+.cache-stage-title {
+  animation: cache-title-glitch 12s ease-in-out infinite;
+}
+@keyframes cache-title-glitch {
+  0%, 90%, 100% { opacity: 1; text-shadow: none; }
+  92% { opacity: 0.8; text-shadow: -2px 0 var(--cache-fault-purple), 2px 0 var(--cache-fault); }
+  94% { opacity: 1; text-shadow: none; }
+  96% { opacity: 0.9; text-shadow: 1px 0 var(--cache-offline); }
+  98% { opacity: 1; text-shadow: none; }
+}
+
+/* ========== 黑猫干涉：闪烁层 ========== */
+.cache-flicker {
+  position: fixed;
+  inset: 0;
+  background: rgba(100, 200, 255, 0.08);
+  pointer-events: none;
+  z-index: 200;
+  animation: cache-flicker-flash 0.15s ease-out;
+}
+.cache-flicker.hidden {
+  display: none;
+}
+@keyframes cache-flicker-flash {
+  0% { opacity: 0; }
+  50% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* ========== 稳定度 <30% 剧烈闪烁 ========== */
+.cache-heavy-flicker {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 60, 60, 0.25);
+  pointer-events: none;
+  z-index: 210;
+}
+.cache-heavy-flicker.hidden {
+  display: none;
+}
+
+/* ========== SYSTEM COLLAPSE（稳定度 = 0） ========== */
+.cache-collapse-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 0, 0, 0.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 400;
+  pointer-events: none;
+}
+.cache-collapse-overlay.hidden {
+  display: none;
+}
+.cache-collapse-text {
+  font-family: var(--cache-font-mono);
+  font-size: clamp(1rem, 4vw, 1.75rem);
+  letter-spacing: 0.25em;
+  color: rgba(255, 100, 100, 0.95);
+  text-shadow: 0 0 30px rgba(255, 80, 80, 0.8);
+  animation: cache-collapse-pulse 0.8s ease-in-out infinite;
+}
+@keyframes cache-collapse-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+/* ========== VOLEX 互动按钮（观察者变量） ========== */
+.cache-volex-bar {
+  position: fixed;
+  bottom: 56px;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0.75rem;
+  background: rgba(8, 8, 14, 0.95);
+  border-top: 1px solid var(--cache-border);
+  z-index: 60;
+}
+.cache-volex-btn {
+  font-family: var(--cache-font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--cache-text-dim);
+  background: transparent;
+  border: 1px solid var(--cache-border);
+  padding: 0.4rem 0.7rem;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+.cache-volex-btn:hover {
+  color: var(--cache-fault);
+  border-color: var(--cache-fault);
+  box-shadow: 0 0 12px rgba(100, 220, 255, 0.15);
+}
+.cache-volex-btn:active {
+  opacity: 0.85;
+}
+
+/* ========== SYSTEM RECOVERY FAILED（3 分钟隐藏） ========== */
+.cache-recovery-failed {
+  position: fixed;
+  inset: 0;
+  background: rgba(80, 0, 0, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 300;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+.cache-recovery-failed.cache-recovery-visible {
+  opacity: 1;
+  animation: cache-recovery-red 0.5s ease-in-out infinite;
+}
+.cache-recovery-failed.hidden {
+  display: none;
+}
+.cache-recovery-text {
+  font-family: var(--cache-font-mono);
+  font-size: clamp(1rem, 3vw, 1.5rem);
+  letter-spacing: 0.2em;
+  color: rgba(255, 180, 180, 0.95);
+  text-shadow: 0 0 20px rgba(255, 80, 80, 0.6);
+}
+@keyframes cache-recovery-red {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.1); }
+}
+
+/* ========== 伪直播弹幕（底部浮层） ========== */
+.cache-danmaku-track {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 56px;
+  overflow: hidden;
+  border-top: 1px solid var(--cache-border);
+  background: rgba(6, 6, 10, 0.9);
+  z-index: 50;
+}
+
+.cache-danmaku-lane {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 28px;
+  overflow: hidden;
+}
+
+.cache-danmaku-item {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  font-family: var(--cache-font-mono);
+  font-size: 0.75rem;
+  color: var(--cache-text-dim);
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.06);
+  animation: cache-danmaku-move 16s linear forwards;
+  pointer-events: none;
+}
+@keyframes cache-danmaku-move {
+  0% { transform: translateY(-50%) translateX(0); }
+  100% { transform: translateY(-50%) translateX(-100vw); }
+}
+
+.hidden { display: none !important; }

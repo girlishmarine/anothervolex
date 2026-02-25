@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>CACHE STAGE | ALICE (OFFLINE)</title>
+    <meta name="theme-color" content="#0c0c12">
+    <link rel="stylesheet" href="cache-stage.css">
+</head>
+<body class="cache-stage">
+    <!-- 顶部状态栏：系统残骸感 -->
+    <header class="cache-status-bar" aria-label="系统状态">
+        <div class="cache-status-left">
+            <span class="cache-label">SYSTEM:</span>
+            <span class="cache-value cache-offline">ALICE (OFFLINE)</span>
+            <span class="cache-gap">|</span>
+            <span class="cache-label">CACHE:</span>
+            <span class="cache-value cache-active">EX-V ACTIVE</span>
+            <span class="cache-gap">|</span>
+            <span class="cache-label">STABILITY:</span>
+            <span id="stability-value" class="cache-value cache-stability">72%</span>
+        </div>
+        <div class="cache-status-right">
+            <span class="cache-tag">fragment</span>
+            <span class="cache-tag">residual</span>
+        </div>
+    </header>
+
+    <!-- 主舞台区域 -->
+    <main class="cache-main">
+        <div class="cache-stage-frame">
+            <div class="cache-glitch-bg" aria-hidden="true"></div>
+            <div class="cache-stage-inner">
+                <h1 id="stage-title" class="cache-stage-title"></h1>
+                <div id="stage-body-wrap" class="cache-stage-body-wrap">
+                    <p id="stage-body" class="cache-stage-body"></p>
+                </div>
+                <p id="stage-meta" class="cache-stage-meta"></p>
+            </div>
+        </div>
+    </main>
+
+    <!-- 黑猫干涉时的闪烁层 -->
+    <div id="cache-flicker" class="cache-flicker hidden" aria-hidden="true"></div>
+
+    <!-- 稳定度 <30% 剧烈闪烁 -->
+    <div id="cache-heavy-flicker" class="cache-heavy-flicker hidden" aria-hidden="true"></div>
+
+    <!-- 稳定度 = 0：SYSTEM COLLAPSE -->
+    <div id="cache-collapse" class="cache-collapse-overlay hidden" aria-hidden="true">
+        <span class="cache-collapse-text">SYSTEM COLLAPSE</span>
+    </div>
+
+    <!-- 3 分钟隐藏：SYSTEM RECOVERY FAILED -->
+    <div id="recovery-failed" class="cache-recovery-failed hidden" aria-hidden="true">
+        <span class="cache-recovery-text">SYSTEM RECOVERY FAILED</span>
+    </div>
+
+    <!-- VOLEX 互动按钮（观察者变量） -->
+    <div class="cache-volex-bar" aria-label="互动">
+        <button type="button" id="btn-observe" class="cache-volex-btn">[ 观测片段 ]</button>
+        <button type="button" id="btn-interfere" class="cache-volex-btn">[ 发送干扰 ]</button>
+        <button type="button" id="btn-silent" class="cache-volex-btn">[ 保持静默 ]</button>
+        <button type="button" id="btn-record" class="cache-volex-btn">[ 记录此刻 ]</button>
+    </div>
+
+    <!-- 伪直播弹幕区（底部浮层） -->
+    <div class="cache-danmaku-track" id="danmaku-track" aria-label="弹幕">
+        <div class="cache-danmaku-lane" id="danmaku-lane"></div>
+    </div>
+
+    <script src="cache-stage.js"></script>
+</body>
+</html>
